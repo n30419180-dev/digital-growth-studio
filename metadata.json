@@ -1,0 +1,6 @@
+{
+  "name": "Digital Growth Studio",
+  "description": "Official services, transparent INR & USD pricing catalogue, and project estimator for Digital Growth Studio — founded by Nisha Kahar in Gadarwara, Madhya Pradesh, India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
