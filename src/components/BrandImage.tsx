@@ -24,8 +24,8 @@ export function BrandImage({
         aria-label={alt}
         className={`flex flex-col items-center justify-center p-6 text-center ${
           isDark
-            ? 'bg-[#032A18] text-[#F5E7C1] border border-[#C89B2E]/50'
-            : 'bg-[#F3EEE3] text-[#032A18] border border-[#E2D9C8]'
+            ? 'bg-[#174D38] text-[#EFE6D1] border border-[#B9A477]/50'
+            : 'bg-[#ECE8DA] text-[#174D38] border border-[#DDD7C5]'
         } ${className}`}
       >
         <span className="font-serif text-4xl font-semibold tracking-wider">
@@ -33,7 +33,7 @@ export function BrandImage({
         </span>
         <span
           className={`mt-1 font-serif text-sm tracking-[0.2em] uppercase ${
-            isDark ? 'text-[#E2B64D]' : 'text-[#845A06]'
+            isDark ? 'text-[#D6C39A]' : 'text-[#766238]'
           }`}
         >
           {STUDIO_INFO.name}

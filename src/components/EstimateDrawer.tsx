@@ -107,21 +107,21 @@ export function EstimateDrawer({
         type="button"
         aria-label="Close project estimate"
         onClick={onClose}
-        className="fixed inset-0 bg-[#021E11]/55 backdrop-blur-[2px]"
+        className="fixed inset-0 bg-[#0E2F22]/55 backdrop-blur-[2px]"
       />
 
       {/* Slide-over Panel */}
-      <div className="relative z-10 flex h-full w-full max-w-lg flex-col border-l border-[#D8CEBB] bg-[#FAF7F0] shadow-xl">
+      <div className="relative z-10 flex h-full w-full max-w-lg flex-col border-l border-[#D4CEBC] bg-[#F5F3EA] shadow-xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#E2D9C8] px-6 py-4">
+        <div className="flex items-center justify-between border-b border-[#DDD7C5] px-6 py-4">
           <div>
             <h2
               id="estimate-drawer-title"
-              className="font-serif text-2xl font-semibold text-[#032A18]"
+              className="font-serif text-2xl font-semibold text-[#174D38]"
             >
               Project Estimate
             </h2>
-            <p className="mt-0.5 text-xs text-[#4A5B51]">
+            <p className="mt-0.5 text-xs text-[#4B5B53]">
               Instant summary &amp; 50/30/20 payment breakdown
             </p>
           </div>
@@ -129,7 +129,7 @@ export function EstimateDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close estimate panel"
-            className="flex h-10 w-10 items-center justify-center rounded-sm text-[#032A18] transition-colors hover:bg-[#F3EEE3]"
+            className="flex h-10 w-10 items-center justify-center rounded-sm text-[#174D38] transition-colors hover:bg-[#ECE8DA]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -138,17 +138,17 @@ export function EstimateDrawer({
         {/* Scrollable Body */}
         <div className="flex-1 overflow-y-auto px-6 py-4">
           {/* Currency Toggle */}
-          <div className="flex items-center justify-between gap-3 border-b border-[#EFE8DA] pb-3">
-            <span className="text-xs font-medium text-[#4A5B51]">Pricing Currency</span>
-            <div className="inline-flex rounded-sm border border-[#D8CEBB] bg-[#F3EEE3] p-0.5">
+          <div className="flex items-center justify-between gap-3 border-b border-[#E5DFCF] pb-3">
+            <span className="text-xs font-medium text-[#4B5B53]">Pricing Currency</span>
+            <div className="inline-flex rounded-sm border border-[#D4CEBC] bg-[#ECE8DA] p-0.5">
               <button
                 type="button"
                 onClick={() => onCurrencyChange('INR')}
                 aria-pressed={currency === 'INR'}
                 className={`rounded-sm px-3 py-1 text-xs font-medium transition-colors ${
                   currency === 'INR'
-                    ? 'bg-[#032A18] text-[#FAF7F0]'
-                    : 'text-[#38473F] hover:text-[#032A18]'
+                    ? 'bg-[#174D38] text-[#F5F3EA]'
+                    : 'text-[#3B463F] hover:text-[#174D38]'
                 }`}
               >
                 INR (₹)
@@ -159,8 +159,8 @@ export function EstimateDrawer({
                 aria-pressed={currency === 'USD'}
                 className={`rounded-sm px-3 py-1 text-xs font-medium transition-colors ${
                   currency === 'USD'
-                    ? 'bg-[#032A18] text-[#FAF7F0]'
-                    : 'text-[#38473F] hover:text-[#032A18]'
+                    ? 'bg-[#174D38] text-[#F5F3EA]'
+                    : 'text-[#3B463F] hover:text-[#174D38]'
                 }`}
               >
                 USD ($)
@@ -170,17 +170,17 @@ export function EstimateDrawer({
 
           {selections.length === 0 ? (
             <div className="py-16 text-center">
-              <p className="font-serif text-2xl font-semibold text-[#032A18]">
+              <p className="font-serif text-2xl font-semibold text-[#174D38]">
                 No services selected yet
               </p>
-              <p className="mx-auto mt-2 max-w-xs text-sm text-[#4A5B51]">
+              <p className="mx-auto mt-2 max-w-xs text-sm text-[#4B5B53]">
                 Choose any website package, branding service, add-on, or monthly care
                 plan from the catalogue to build your written estimate.
               </p>
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-6 inline-flex min-h-10 items-center justify-center rounded-sm bg-[#032A18] px-5 py-2 text-sm font-medium text-[#FAF7F0] hover:bg-[#084027]"
+                className="mt-6 inline-flex min-h-10 items-center justify-center rounded-sm bg-[#174D38] px-5 py-2 text-sm font-medium text-[#F5F3EA] hover:bg-[#103829]"
               >
                 Browse Services
               </button>
@@ -191,18 +191,18 @@ export function EstimateDrawer({
               {summary.oneTimeLines.length > 0 && (
                 <div>
                   <div className="mb-2 flex items-center justify-between">
-                    <h3 className="text-xs font-medium tracking-[0.08em] text-[#845A06]">
+                    <h3 className="text-xs font-medium tracking-[0.08em] text-[#766238]">
                       One-Time Project Services
                     </h3>
                     <button
                       type="button"
                       onClick={onClearAll}
-                      className="text-xs text-[#4A5B51] underline underline-offset-2 hover:text-[#032A18]"
+                      className="text-xs text-[#4B5B53] underline underline-offset-2 hover:text-[#174D38]"
                     >
                       Clear all
                     </button>
                   </div>
-                  <ul className="divide-y divide-[#EFE8DA] rounded-sm border border-[#E2D9C8] bg-[#FFFFFF]">
+                  <ul className="divide-y divide-[#E5DFCF] rounded-sm border border-[#DDD7C5] bg-[#FFFFFF]">
                     {summary.oneTimeLines.map((line) => (
                       <li
                         key={line.item.id}
@@ -210,22 +210,22 @@ export function EstimateDrawer({
                       >
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-baseline gap-2">
-                            <p className="font-serif text-lg font-semibold leading-snug text-[#032A18]">
+                            <p className="font-serif text-lg font-semibold leading-snug text-[#174D38]">
                               {line.item.name}
                             </p>
                             {line.item.allowQuantity && (
-                              <div className="inline-flex items-center rounded-sm border border-[#D8CEBB] bg-[#FAF7F0]">
+                              <div className="inline-flex items-center rounded-sm border border-[#D4CEBC] bg-[#F5F3EA]">
                                 <button
                                   type="button"
                                   onClick={() =>
                                     onUpdateQuantity(line.item.id, line.quantity - 1)
                                   }
                                   aria-label={`Decrease quantity for ${line.item.name}`}
-                                  className="flex h-6 w-6 items-center justify-center text-[#032A18] hover:bg-[#EFE8DA]"
+                                  className="flex h-6 w-6 items-center justify-center text-[#174D38] hover:bg-[#E5DFCF]"
                                 >
                                   <Minus className="h-3 w-3" aria-hidden="true" />
                                 </button>
-                                <span className="px-2 text-xs font-medium tabular-nums text-[#032A18]">
+                                <span className="px-2 text-xs font-medium tabular-nums text-[#174D38]">
                                   {line.quantity}
                                 </span>
                                 <button
@@ -234,7 +234,7 @@ export function EstimateDrawer({
                                     onUpdateQuantity(line.item.id, line.quantity + 1)
                                   }
                                   aria-label={`Increase quantity for ${line.item.name}`}
-                                  className="flex h-6 w-6 items-center justify-center text-[#032A18] hover:bg-[#EFE8DA]"
+                                  className="flex h-6 w-6 items-center justify-center text-[#174D38] hover:bg-[#E5DFCF]"
                                 >
                                   <Plus className="h-3 w-3" aria-hidden="true" />
                                 </button>
@@ -242,7 +242,7 @@ export function EstimateDrawer({
                             )}
                           </div>
                           {line.requiresCustomQuote ? (
-                            <p className="mt-0.5 text-xs text-[#845A06]">
+                            <p className="mt-0.5 text-xs text-[#766238]">
                               Custom quote in USD (INR base{' '}
                               {formatCurrency(
                                 line.item.priceINR * line.quantity,
@@ -251,7 +251,7 @@ export function EstimateDrawer({
                               )
                             </p>
                           ) : (
-                            <p className="text-xs tabular-nums text-[#4A5B51]">
+                            <p className="text-xs tabular-nums text-[#4B5B53]">
                               {formatCurrency(line.unitPrice!, currency)}
                               {line.quantity > 1 ? ` × ${line.quantity}` : ''}
                             </p>
@@ -259,7 +259,7 @@ export function EstimateDrawer({
                         </div>
 
                         <div className="flex shrink-0 items-center gap-3">
-                          <span className="font-serif text-lg font-semibold tabular-nums text-[#032A18]">
+                          <span className="font-serif text-lg font-semibold tabular-nums text-[#174D38]">
                             {line.lineTotal !== null
                               ? formatCurrency(line.lineTotal, currency)
                               : 'TBD'}
@@ -268,7 +268,7 @@ export function EstimateDrawer({
                             type="button"
                             onClick={() => onRemoveItem(line.item.id)}
                             aria-label={`Remove ${line.item.name}`}
-                            className="text-[#4A5B51] transition-colors hover:text-[#9B2226]"
+                            className="text-[#4B5B53] transition-colors hover:text-[#9B2226]"
                           >
                             <Trash2 className="h-4 w-4" aria-hidden="true" />
                           </button>
@@ -282,20 +282,20 @@ export function EstimateDrawer({
               {/* Monthly Support */}
               {summary.monthlyLines.length > 0 && (
                 <div>
-                  <h3 className="mb-2 text-xs font-medium tracking-[0.08em] text-[#845A06]">
+                  <h3 className="mb-2 text-xs font-medium tracking-[0.08em] text-[#766238]">
                     Monthly Support (Recurring)
                   </h3>
-                  <ul className="divide-y divide-[#EFE8DA] rounded-sm border border-[#E2D9C8] bg-[#FFFFFF]">
+                  <ul className="divide-y divide-[#E5DFCF] rounded-sm border border-[#DDD7C5] bg-[#FFFFFF]">
                     {summary.monthlyLines.map((line) => (
                       <li
                         key={line.item.id}
                         className="flex items-center justify-between gap-3 px-4 py-3"
                       >
                         <div>
-                          <p className="font-serif text-lg font-semibold leading-snug text-[#032A18]">
+                          <p className="font-serif text-lg font-semibold leading-snug text-[#174D38]">
                             {line.item.name}
                           </p>
-                          <p className="text-xs text-[#4A5B51]">
+                          <p className="text-xs text-[#4B5B53]">
                             {line.requiresCustomQuote
                               ? `Custom quote in USD (INR base from ${formatCurrency(
                                   line.item.priceINR,
@@ -305,7 +305,7 @@ export function EstimateDrawer({
                           </p>
                         </div>
                         <div className="flex shrink-0 items-center gap-3">
-                          <span className="font-serif text-lg font-semibold tabular-nums text-[#032A18]">
+                          <span className="font-serif text-lg font-semibold tabular-nums text-[#174D38]">
                             {line.lineTotal !== null
                               ? `From ${formatCurrency(line.lineTotal, currency)}/mo`
                               : 'TBD'}
@@ -314,7 +314,7 @@ export function EstimateDrawer({
                             type="button"
                             onClick={() => onRemoveItem(line.item.id)}
                             aria-label={`Remove ${line.item.name}`}
-                            className="text-[#4A5B51] transition-colors hover:text-[#9B2226]"
+                            className="text-[#4B5B53] transition-colors hover:text-[#9B2226]"
                           >
                             <Trash2 className="h-4 w-4" aria-hidden="true" />
                           </button>
@@ -326,14 +326,14 @@ export function EstimateDrawer({
               )}
 
               {/* Totals & 50/30/20 Schedule */}
-              <div className="rounded-sm bg-[#032A18] p-5 text-[#FAF7F0]">
+              <div className="rounded-sm bg-[#174D38] p-5 text-[#F5F3EA]">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-xs text-[#D4DFD7]">
                     Estimated One-Time Subtotal
                   </span>
                   <span
                     data-testid="estimate-onetime-total"
-                    className="font-serif text-3xl font-semibold tabular-nums text-[#F5E7C1]"
+                    className="font-serif text-3xl font-semibold tabular-nums text-[#EFE6D1]"
                   >
                     {summary.oneTimeTotal > 0
                       ? formatCurrency(summary.oneTimeTotal, currency)
@@ -344,13 +344,13 @@ export function EstimateDrawer({
                 </div>
 
                 {summary.monthlyTotal > 0 && (
-                  <div className="mt-2 flex items-baseline justify-between gap-2 border-t border-[#C89B2E]/25 pt-2">
+                  <div className="mt-2 flex items-baseline justify-between gap-2 border-t border-[#B9A477]/25 pt-2">
                     <span className="text-xs text-[#D4DFD7]">
                       Monthly Support (Separate)
                     </span>
                     <span
                       data-testid="estimate-monthly-total"
-                      className="font-serif text-xl font-semibold tabular-nums text-[#E2B64D]"
+                      className="font-serif text-xl font-semibold tabular-nums text-[#D6C39A]"
                     >
                       From {formatCurrency(summary.monthlyTotal, currency)}/mo
                     </span>
@@ -358,34 +358,34 @@ export function EstimateDrawer({
                 )}
 
                 {summary.oneTimeTotal > 0 && (
-                  <div className="mt-4 border-t border-[#C89B2E]/30 pt-4">
-                    <p className="text-xs font-medium text-[#E2B64D]">
+                  <div className="mt-4 border-t border-[#B9A477]/30 pt-4">
+                    <p className="text-xs font-medium text-[#D6C39A]">
                       50 / 30 / 20 Milestone Schedule
                     </p>
                     <dl className="mt-2.5 grid grid-cols-3 gap-2 text-center">
-                      <div className="rounded-sm bg-[#084027] p-2.5">
+                      <div className="rounded-sm bg-[#103829] p-2.5">
                         <dt className="text-[11px] text-[#D4DFD7]">50% Advance</dt>
                         <dd
                           data-testid="milestone-50"
-                          className="mt-0.5 font-serif text-lg font-semibold tabular-nums text-[#FAF7F0]"
+                          className="mt-0.5 font-serif text-lg font-semibold tabular-nums text-[#F5F3EA]"
                         >
                           {formatCurrency(summary.milestones.advance50, currency)}
                         </dd>
                       </div>
-                      <div className="rounded-sm bg-[#084027] p-2.5">
+                      <div className="rounded-sm bg-[#103829] p-2.5">
                         <dt className="text-[11px] text-[#D4DFD7]">30% Milestone</dt>
                         <dd
                           data-testid="milestone-30"
-                          className="mt-0.5 font-serif text-lg font-semibold tabular-nums text-[#FAF7F0]"
+                          className="mt-0.5 font-serif text-lg font-semibold tabular-nums text-[#F5F3EA]"
                         >
                           {formatCurrency(summary.milestones.milestone30, currency)}
                         </dd>
                       </div>
-                      <div className="rounded-sm bg-[#084027] p-2.5">
+                      <div className="rounded-sm bg-[#103829] p-2.5">
                         <dt className="text-[11px] text-[#D4DFD7]">20% Handover</dt>
                         <dd
                           data-testid="milestone-20"
-                          className="mt-0.5 font-serif text-lg font-semibold tabular-nums text-[#FAF7F0]"
+                          className="mt-0.5 font-serif text-lg font-semibold tabular-nums text-[#F5F3EA]"
                         >
                           {formatCurrency(summary.milestones.handover20, currency)}
                         </dd>
@@ -404,8 +404,8 @@ export function EstimateDrawer({
               </div>
 
               {/* Client Details for Written Quote */}
-              <div className="space-y-3 border-t border-[#E2D9C8] pt-5">
-                <h3 className="font-serif text-xl font-semibold text-[#032A18]">
+              <div className="space-y-3 border-t border-[#DDD7C5] pt-5">
+                <h3 className="font-serif text-xl font-semibold text-[#174D38]">
                   Your Details for the Quote
                 </h3>
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -422,7 +422,7 @@ export function EstimateDrawer({
                       value={clientName}
                       onChange={(e) => setClientName(e.target.value)}
                       placeholder="Full name"
-                      className="h-10 w-full rounded-sm border border-[#D8CEBB] bg-[#FFFFFF] px-3 text-sm text-[#1A2820] focus:border-[#032A18] focus:outline-none"
+                      className="h-10 w-full rounded-sm border border-[#D4CEBC] bg-[#FFFFFF] px-3 text-sm text-[#191C19] focus:border-[#174D38] focus:outline-none"
                     />
                     {errors.name && (
                       <p role="alert" className="mt-1 text-xs text-[#9B2226]">
@@ -443,7 +443,7 @@ export function EstimateDrawer({
                       value={clientEmail}
                       onChange={(e) => setClientEmail(e.target.value)}
                       placeholder="you@business.com"
-                      className="h-10 w-full rounded-sm border border-[#D8CEBB] bg-[#FFFFFF] px-3 text-sm text-[#1A2820] focus:border-[#032A18] focus:outline-none"
+                      className="h-10 w-full rounded-sm border border-[#D4CEBC] bg-[#FFFFFF] px-3 text-sm text-[#191C19] focus:border-[#174D38] focus:outline-none"
                     />
                     {errors.email && (
                       <p role="alert" className="mt-1 text-xs text-[#9B2226]">
@@ -465,7 +465,7 @@ export function EstimateDrawer({
                     value={businessName}
                     onChange={(e) => setBusinessName(e.target.value)}
                     placeholder="Brand or shop name"
-                    className="h-10 w-full rounded-sm border border-[#D8CEBB] bg-[#FFFFFF] px-3 text-sm text-[#1A2820] focus:border-[#032A18] focus:outline-none"
+                    className="h-10 w-full rounded-sm border border-[#D4CEBC] bg-[#FFFFFF] px-3 text-sm text-[#191C19] focus:border-[#174D38] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -481,7 +481,7 @@ export function EstimateDrawer({
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Preferred launch timeline or custom requirements"
-                    className="w-full rounded-sm border border-[#D8CEBB] bg-[#FFFFFF] p-3 text-sm text-[#1A2820] focus:border-[#032A18] focus:outline-none"
+                    className="w-full rounded-sm border border-[#D4CEBC] bg-[#FFFFFF] p-3 text-sm text-[#191C19] focus:border-[#174D38] focus:outline-none"
                   />
                 </div>
               </div>
@@ -491,14 +491,14 @@ export function EstimateDrawer({
 
         {/* Sticky Footer Actions */}
         {selections.length > 0 && (
-          <div className="border-t border-[#E2D9C8] bg-[#F3EEE3] px-6 py-4">
+          <div className="border-t border-[#DDD7C5] bg-[#ECE8DA] px-6 py-4">
             <div className="grid gap-2.5 sm:grid-cols-2">
               <a
                 href={buildWhatsAppUrl(briefText)}
                 target="_blank"
                 rel="noreferrer"
                 onClick={handleValidateBeforeSend}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-[#032A18] px-4 py-2.5 text-sm font-medium text-[#FAF7F0] transition-colors hover:bg-[#084027]"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-[#174D38] px-4 py-2.5 text-sm font-medium text-[#F5F3EA] transition-colors hover:bg-[#103829]"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 Send via WhatsApp
@@ -509,7 +509,7 @@ export function EstimateDrawer({
                   briefText
                 )}
                 onClick={handleValidateBeforeSend}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-[#032A18] bg-[#FFFFFF] px-4 py-2.5 text-sm font-medium text-[#032A18] transition-colors hover:bg-[#FAF7F0]"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-[#174D38] bg-[#FFFFFF] px-4 py-2.5 text-sm font-medium text-[#174D38] transition-colors hover:bg-[#F5F3EA]"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 Email Quote Brief
@@ -518,11 +518,11 @@ export function EstimateDrawer({
             <button
               type="button"
               onClick={handleCopyBrief}
-              className="mt-2.5 inline-flex min-h-9 w-full items-center justify-center gap-2 text-xs font-medium text-[#38473F] hover:text-[#032A18]"
+              className="mt-2.5 inline-flex min-h-9 w-full items-center justify-center gap-2 text-xs font-medium text-[#3B463F] hover:text-[#174D38]"
             >
               {copied ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-[#032A18]" aria-hidden="true" />
+                  <Check className="h-3.5 w-3.5 text-[#174D38]" aria-hidden="true" />
                   Estimate copied to clipboard
                 </>
               ) : (

@@ -6,6 +6,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { ServicesCatalogue } from './components/ServicesCatalogue';
+import { CapabilitiesShowcase } from './components/ServiceVisuals';
 import { TermsSection } from './components/TermsSection';
 import type { CurrencyCode, FilterTab } from './data/catalogue';
 import {
@@ -88,7 +89,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0] text-[#1A2820]">
+    <div className="min-h-screen bg-[#F5F3EA] text-[#191C19]">
       <Header
         estimateCount={summary.totalItemCount}
         onOpenEstimate={() => setEstimateOpen(true)}
@@ -107,6 +108,7 @@ export default function App() {
           onUpdateQuantity={handleUpdateQuantity}
           onOpenEstimate={() => setEstimateOpen(true)}
         />
+        <CapabilitiesShowcase />
         <TermsSection />
         <ContactSection />
       </main>

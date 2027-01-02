@@ -13,6 +13,7 @@ import {
   type SelectedEstimateItem,
 } from '../utils/pricing';
 import { PortfolioSection } from './PortfolioSection';
+import { BrandingVisual, WebDesignVisual } from './ServiceVisuals';
 
 interface ServicesCatalogueProps {
   currency: CurrencyCode;
@@ -62,10 +63,10 @@ export function ServicesCatalogue({
     if (unit === null) {
       return (
         <div>
-          <span className="font-serif text-xl font-semibold text-[#032A18]">
+          <span className="font-serif text-xl font-semibold text-[#174D38]">
             Custom quote
           </span>
-          <span className="mt-0.5 block text-xs tabular-nums text-[#4A5B51]">
+          <span className="mt-0.5 block text-xs tabular-nums text-[#4B5B53]">
             INR base {formatCurrency(item.priceINR, 'INR')}
             {item.billingCycle === 'monthly' ? '/month' : ''}
           </span>
@@ -76,13 +77,13 @@ export function ServicesCatalogue({
     return (
       <div className="flex items-baseline gap-1.5">
         {item.isStartingPrice && item.billingCycle === 'monthly' && (
-          <span className="text-xs font-medium text-[#4A5B51]">From</span>
+          <span className="text-xs font-medium text-[#4B5B53]">From</span>
         )}
-        <span className="font-serif text-3xl font-semibold tabular-nums text-[#032A18]">
+        <span className="font-serif text-3xl font-semibold tabular-nums text-[#174D38]">
           {formatCurrency(unit, currency)}
         </span>
         {item.billingCycle === 'monthly' && (
-          <span className="text-xs font-medium text-[#4A5B51]">/month</span>
+          <span className="text-xs font-medium text-[#4B5B53]">/month</span>
         )}
       </div>
     );
@@ -94,7 +95,7 @@ export function ServicesCatalogue({
     if (selected && item.allowQuantity) {
       return (
         <div
-          className={`flex items-center justify-between rounded-sm border border-[#032A18] bg-[#F3EEE3] ${
+          className={`flex items-center justify-between rounded-sm border border-[#174D38] bg-[#ECE8DA] ${
             fullWidth ? 'w-full' : 'min-w-[148px]'
           }`}
         >
@@ -102,18 +103,18 @@ export function ServicesCatalogue({
             type="button"
             onClick={() => onUpdateQuantity(item.id, selected.quantity - 1)}
             aria-label={`Decrease quantity for ${item.name}`}
-            className="flex h-10 w-10 items-center justify-center text-[#032A18] transition-colors hover:bg-[#E7E0D0]"
+            className="flex h-10 w-10 items-center justify-center text-[#174D38] transition-colors hover:bg-[#E7E0D0]"
           >
             <Minus className="h-4 w-4" aria-hidden="true" />
           </button>
-          <span className="text-sm font-medium tabular-nums text-[#032A18]">
+          <span className="text-sm font-medium tabular-nums text-[#174D38]">
             {selected.quantity} added
           </span>
           <button
             type="button"
             onClick={() => onUpdateQuantity(item.id, selected.quantity + 1)}
             aria-label={`Increase quantity for ${item.name}`}
-            className="flex h-10 w-10 items-center justify-center text-[#032A18] transition-colors hover:bg-[#E7E0D0]"
+            className="flex h-10 w-10 items-center justify-center text-[#174D38] transition-colors hover:bg-[#E7E0D0]"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -131,12 +132,12 @@ export function ServicesCatalogue({
             ? `Remove ${item.name} from estimate`
             : `Add ${item.name} to estimate`
         }
-        className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-sm px-4 py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#032A18] ${
+        className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-sm px-4 py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#174D38] ${
           fullWidth ? 'w-full' : ''
         } ${
           selected
-            ? 'border border-[#032A18] bg-[#032A18] text-[#F5E7C1] hover:bg-[#084027]'
-            : 'border border-[#032A18] bg-transparent text-[#032A18] hover:bg-[#032A18] hover:text-[#FAF7F0]'
+            ? 'border border-[#174D38] bg-[#174D38] text-[#EFE6D1] hover:bg-[#103829]'
+            : 'border border-[#174D38] bg-transparent text-[#174D38] hover:bg-[#174D38] hover:text-[#F5F3EA]'
         }`}
       >
         {selected ? (
@@ -152,15 +153,15 @@ export function ServicesCatalogue({
   };
 
   return (
-    <section id="services" className="border-b border-[#E2D9C8] bg-[#FAF7F0] py-16 lg:py-24">
+    <section id="services" className="border-b border-[#DDD7C5] bg-[#F5F3EA] py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         {/* Catalogue Toolbar */}
-        <div className="flex flex-col gap-6 border-b border-[#E2D9C8] pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-6 border-b border-[#DDD7C5] pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-xs font-medium tracking-[0.14em] text-[#845A06]">
+            <p className="text-xs font-medium tracking-[0.14em] text-[#766238]">
               Services &amp; Transparent Pricing
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#032A18] lg:text-4xl">
+            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#174D38] lg:text-4xl">
               Complete Studio Catalogue
             </h2>
           </div>
@@ -170,7 +171,7 @@ export function ServicesCatalogue({
             <div
               role="group"
               aria-label="Catalogue pricing currency"
-              className="inline-flex rounded-sm border border-[#D8CEBB] bg-[#F3EEE3] p-1"
+              className="inline-flex rounded-sm border border-[#D4CEBC] bg-[#ECE8DA] p-1"
             >
               <button
                 type="button"
@@ -178,8 +179,8 @@ export function ServicesCatalogue({
                 aria-pressed={currency === 'INR'}
                 className={`min-h-9 rounded-sm px-4 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                   currency === 'INR'
-                    ? 'bg-[#032A18] text-[#FAF7F0]'
-                    : 'text-[#38473F] hover:text-[#032A18]'
+                    ? 'bg-[#174D38] text-[#F5F3EA]'
+                    : 'text-[#3B463F] hover:text-[#174D38]'
                 }`}
               >
                 INR — India
@@ -190,8 +191,8 @@ export function ServicesCatalogue({
                 aria-pressed={currency === 'USD'}
                 className={`min-h-9 rounded-sm px-4 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                   currency === 'USD'
-                    ? 'bg-[#032A18] text-[#FAF7F0]'
-                    : 'text-[#38473F] hover:text-[#032A18]'
+                    ? 'bg-[#174D38] text-[#F5F3EA]'
+                    : 'text-[#3B463F] hover:text-[#174D38]'
                 }`}
               >
                 USD — International
@@ -215,10 +216,10 @@ export function ServicesCatalogue({
                 type="button"
                 aria-selected={isActive}
                 onClick={() => onTabChange(tab.id)}
-                className={`min-h-10 rounded-sm px-4 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-[#032A18] ${
+                className={`min-h-10 rounded-sm px-4 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-[#174D38] ${
                   isActive
-                    ? 'bg-[#032A18] text-[#FAF7F0]'
-                    : 'border border-[#E2D9C8] bg-[#FFFFFF] text-[#38473F] hover:border-[#C89B2E] hover:text-[#032A18]'
+                    ? 'bg-[#174D38] text-[#F5F3EA]'
+                    : 'border border-[#DDD7C5] bg-[#FFFFFF] text-[#3B463F] hover:border-[#B9A477] hover:text-[#174D38]'
                 }`}
               >
                 {tab.label}
@@ -232,14 +233,16 @@ export function ServicesCatalogue({
           {showSection('websites') && (
             <div id="websites" className="scroll-mt-24">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-                <h3 className="font-serif text-2xl font-semibold text-[#032A18] lg:text-3xl">
+                <h3 className="font-serif text-2xl font-semibold text-[#174D38] lg:text-3xl">
                   01. Website Design &amp; Development
                 </h3>
-                <p className="text-xs text-[#4A5B51]">
+                <p className="text-xs text-[#4B5B53]">
                   Responsive across mobile, tablet &amp; desktop · Written quotation
                 </p>
               </div>
-              <div className="gold-divider-left mt-3 mb-8" aria-hidden="true" />
+              <div className="gold-divider-left mt-3 mb-7" aria-hidden="true" />
+
+              <WebDesignVisual />
 
               <div className="grid gap-6 md:grid-cols-3">
                 {websites.map((item) => (
@@ -247,32 +250,32 @@ export function ServicesCatalogue({
                     key={item.id}
                     className={`flex h-full flex-col justify-between rounded-sm border p-7 transition-colors ${
                       item.featured
-                        ? 'border-[#C89B2E] bg-[#FFFFFF]'
-                        : 'border-[#E2D9C8] bg-[#FFFFFF]'
+                        ? 'border-[#B9A477] bg-[#FFFFFF]'
+                        : 'border-[#DDD7C5] bg-[#FFFFFF]'
                     }`}
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3">
-                        <h4 className="font-serif text-2xl font-semibold leading-tight text-[#032A18]">
+                        <h4 className="font-serif text-2xl font-semibold leading-tight text-[#174D38]">
                           {item.name}
                         </h4>
                         {item.featured && (
-                          <span className="shrink-0 text-xs font-medium text-[#845A06]">
+                          <span className="shrink-0 text-xs font-medium text-[#766238]">
                             Popular
                           </span>
                         )}
                       </div>
 
-                      <div className="mt-4 border-b border-[#EFE8DA] pb-5">
+                      <div className="mt-4 border-b border-[#E5DFCF] pb-5">
                         {renderPrice(item)}
                         {item.delivery && (
-                          <p className="mt-1.5 text-xs text-[#4A5B51]">
+                          <p className="mt-1.5 text-xs text-[#4B5B53]">
                             Estimated delivery: {item.delivery}
                           </p>
                         )}
                       </div>
 
-                      <p className="mt-5 text-sm leading-relaxed text-[#38473F]">
+                      <p className="mt-5 text-sm leading-relaxed text-[#3B463F]">
                         {item.summary}
                       </p>
 
@@ -286,7 +289,7 @@ export function ServicesCatalogue({
                           .map((feat) => (
                             <li key={feat} className="flex items-start gap-2.5">
                               <Check
-                                className="mt-0.5 h-4 w-4 shrink-0 text-[#845A06]"
+                                className="mt-0.5 h-4 w-4 shrink-0 text-[#766238]"
                                 aria-hidden="true"
                               />
                               <span>{feat}</span>
@@ -306,19 +309,21 @@ export function ServicesCatalogue({
           {showSection('branding') && (
             <div id="branding" className="scroll-mt-24">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-                <h3 className="font-serif text-2xl font-semibold text-[#032A18] lg:text-3xl">
+                <h3 className="font-serif text-2xl font-semibold text-[#174D38] lg:text-3xl">
                   02. Branding &amp; Identity Design
                 </h3>
-                <p className="text-xs text-[#4A5B51]">
+                <p className="text-xs text-[#4B5B53]">
                   Standalone identity services · Clear rate table
                 </p>
               </div>
-              <div className="gold-divider-left mt-3 mb-8" aria-hidden="true" />
+              <div className="gold-divider-left mt-3 mb-7" aria-hidden="true" />
 
-              <div className="overflow-x-auto rounded-sm border border-[#E2D9C8] bg-[#FFFFFF]">
+              <BrandingVisual />
+
+              <div className="overflow-x-auto rounded-sm border border-[#DDD7C5] bg-[#FFFFFF]">
                 <table className="w-full min-w-[600px] border-collapse text-left">
                   <thead>
-                    <tr className="border-b border-[#E2D9C8] bg-[#F3EEE3] text-xs font-medium text-[#4A5B51]">
+                    <tr className="border-b border-[#DDD7C5] bg-[#ECE8DA] text-xs font-medium text-[#4B5B53]">
                       <th scope="col" className="py-3.5 pl-6 pr-4">
                         Service
                       </th>
@@ -333,25 +338,25 @@ export function ServicesCatalogue({
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#EFE8DA]">
+                  <tbody className="divide-y divide-[#E5DFCF]">
                     {branding.map((item) => (
                       <tr
                         key={item.id}
-                        className="transition-colors hover:bg-[#FAF7F0]/70"
+                        className="transition-colors hover:bg-[#F5F3EA]/70"
                       >
                         <td className="py-4 pl-6 pr-4 align-middle">
-                          <span className="font-serif text-xl font-semibold text-[#032A18]">
+                          <span className="font-serif text-xl font-semibold text-[#174D38]">
                             {item.name}
                           </span>
                         </td>
-                        <td className="px-4 py-4 align-middle text-sm text-[#38473F]">
+                        <td className="px-4 py-4 align-middle text-sm text-[#3B463F]">
                           {item.summary}
                         </td>
-                        <td className="px-4 py-4 align-middle text-right font-serif text-xl font-semibold tabular-nums text-[#032A18] whitespace-nowrap">
+                        <td className="px-4 py-4 align-middle text-right font-serif text-xl font-semibold tabular-nums text-[#174D38] whitespace-nowrap">
                           {getItemUnitPrice(item, currency) !== null ? (
                             formatItemPriceLabel(item, currency)
                           ) : (
-                            <span className="font-sans text-xs font-medium text-[#4A5B51]">
+                            <span className="font-sans text-xs font-medium text-[#4B5B53]">
                               {formatItemPriceLabel(item, currency)}
                             </span>
                           )}
@@ -374,10 +379,10 @@ export function ServicesCatalogue({
           {showSection('packages') && (
             <div id="packages" className="scroll-mt-24">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-                <h3 className="font-serif text-2xl font-semibold text-[#032A18] lg:text-3xl">
+                <h3 className="font-serif text-2xl font-semibold text-[#174D38] lg:text-3xl">
                   03. Website + Branding Packages
                 </h3>
-                <p className="text-xs text-[#4A5B51]">
+                <p className="text-xs text-[#4B5B53]">
                   Bundled brand and website delivery for cohesive launches
                 </p>
               </div>
@@ -389,21 +394,21 @@ export function ServicesCatalogue({
                     key={item.id}
                     className={`flex h-full flex-col justify-between rounded-sm border p-7 ${
                       item.featured
-                        ? 'border-[#C89B2E] bg-[#032A18] text-[#FAF7F0]'
-                        : 'border-[#E2D9C8] bg-[#FFFFFF] text-[#1A2820]'
+                        ? 'border-[#B9A477] bg-[#174D38] text-[#F5F3EA]'
+                        : 'border-[#DDD7C5] bg-[#FFFFFF] text-[#191C19]'
                     }`}
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3">
                         <h4
                           className={`font-serif text-2xl font-semibold leading-tight ${
-                            item.featured ? 'text-[#F5E7C1]' : 'text-[#032A18]'
+                            item.featured ? 'text-[#EFE6D1]' : 'text-[#174D38]'
                           }`}
                         >
                           {item.name}
                         </h4>
                         {item.featured && (
-                          <span className="shrink-0 text-xs font-medium text-[#E2B64D]">
+                          <span className="shrink-0 text-xs font-medium text-[#D6C39A]">
                             Recommended
                           </span>
                         )}
@@ -411,13 +416,13 @@ export function ServicesCatalogue({
 
                       <div
                         className={`mt-4 border-b pb-5 ${
-                          item.featured ? 'border-[#C89B2E]/35' : 'border-[#EFE8DA]'
+                          item.featured ? 'border-[#B9A477]/35' : 'border-[#E5DFCF]'
                         }`}
                       >
                         {getItemUnitPrice(item, currency) !== null ? (
                           <span
                             className={`font-serif text-3xl font-semibold tabular-nums ${
-                              item.featured ? 'text-[#FAF7F0]' : 'text-[#032A18]'
+                              item.featured ? 'text-[#F5F3EA]' : 'text-[#174D38]'
                             }`}
                           >
                             {formatCurrency(getItemUnitPrice(item, currency)!, currency)}
@@ -426,14 +431,14 @@ export function ServicesCatalogue({
                           <div>
                             <span
                               className={`font-serif text-xl font-semibold ${
-                                item.featured ? 'text-[#FAF7F0]' : 'text-[#032A18]'
+                                item.featured ? 'text-[#F5F3EA]' : 'text-[#174D38]'
                               }`}
                             >
                               Custom quote
                             </span>
                             <span
                               className={`mt-0.5 block text-xs tabular-nums ${
-                                item.featured ? 'text-[#D4DFD7]' : 'text-[#4A5B51]'
+                                item.featured ? 'text-[#D4DFD7]' : 'text-[#4B5B53]'
                               }`}
                             >
                               INR base {formatCurrency(item.priceINR, 'INR')}
@@ -444,7 +449,7 @@ export function ServicesCatalogue({
 
                       <p
                         className={`mt-5 text-sm leading-relaxed ${
-                          item.featured ? 'text-[#DDE6DF]' : 'text-[#38473F]'
+                          item.featured ? 'text-[#DDE6DF]' : 'text-[#3B463F]'
                         }`}
                       >
                         {item.summary}
@@ -452,14 +457,14 @@ export function ServicesCatalogue({
 
                       <ul
                         className={`mt-5 space-y-2.5 text-sm ${
-                          item.featured ? 'text-[#FAF7F0]' : 'text-[#24332A]'
+                          item.featured ? 'text-[#F5F3EA]' : 'text-[#24332A]'
                         }`}
                       >
                         {item.features.map((feat) => (
                           <li key={feat} className="flex items-start gap-2.5">
                             <Check
                               className={`mt-0.5 h-4 w-4 shrink-0 ${
-                                item.featured ? 'text-[#E2B64D]' : 'text-[#845A06]'
+                                item.featured ? 'text-[#D6C39A]' : 'text-[#766238]'
                               }`}
                               aria-hidden="true"
                             />
@@ -480,10 +485,10 @@ export function ServicesCatalogue({
                               ? `Remove ${item.name} from estimate`
                               : `Add ${item.name} to estimate`
                           }
-                          className={`inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-sm px-4 py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E2B64D] ${
+                          className={`inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-sm px-4 py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6C39A] ${
                             getSelection(item.id)
-                              ? 'bg-[#E2B64D] text-[#021E11] hover:bg-[#ECC464]'
-                              : 'border border-[#E2B64D] bg-transparent text-[#F5E7C1] hover:bg-[#E2B64D] hover:text-[#021E11]'
+                              ? 'bg-[#D6C39A] text-[#0E2F22] hover:bg-[#ECC464]'
+                              : 'border border-[#D6C39A] bg-transparent text-[#EFE6D1] hover:bg-[#D6C39A] hover:text-[#0E2F22]'
                           }`}
                         >
                           {getSelection(item.id) ? (
@@ -509,19 +514,19 @@ export function ServicesCatalogue({
           {showSection('addons') && (
             <div id="addons" className="scroll-mt-24">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-                <h3 className="font-serif text-2xl font-semibold text-[#032A18] lg:text-3xl">
+                <h3 className="font-serif text-2xl font-semibold text-[#174D38] lg:text-3xl">
                   04. Additional Services
                 </h3>
-                <p className="text-xs text-[#4A5B51]">
+                <p className="text-xs text-[#4B5B53]">
                   Starting prices · Custom requirements receive individual quotations
                 </p>
               </div>
               <div className="gold-divider-left mt-3 mb-8" aria-hidden="true" />
 
-              <div className="overflow-x-auto rounded-sm border border-[#E2D9C8] bg-[#FFFFFF]">
+              <div className="overflow-x-auto rounded-sm border border-[#DDD7C5] bg-[#FFFFFF]">
                 <table className="w-full min-w-[600px] border-collapse text-left">
                   <thead>
-                    <tr className="border-b border-[#E2D9C8] bg-[#F3EEE3] text-xs font-medium text-[#4A5B51]">
+                    <tr className="border-b border-[#DDD7C5] bg-[#ECE8DA] text-xs font-medium text-[#4B5B53]">
                       <th scope="col" className="py-3.5 pl-6 pr-4">
                         Service
                       </th>
@@ -536,25 +541,25 @@ export function ServicesCatalogue({
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#EFE8DA]">
+                  <tbody className="divide-y divide-[#E5DFCF]">
                     {addons.map((item) => (
                       <tr
                         key={item.id}
-                        className="transition-colors hover:bg-[#FAF7F0]/70"
+                        className="transition-colors hover:bg-[#F5F3EA]/70"
                       >
                         <td className="py-4 pl-6 pr-4 align-middle">
-                          <span className="font-serif text-xl font-semibold text-[#032A18]">
+                          <span className="font-serif text-xl font-semibold text-[#174D38]">
                             {item.name}
                           </span>
                         </td>
-                        <td className="px-4 py-4 align-middle text-sm text-[#38473F]">
+                        <td className="px-4 py-4 align-middle text-sm text-[#3B463F]">
                           {item.summary}
                         </td>
-                        <td className="px-4 py-4 align-middle text-right font-serif text-xl font-semibold tabular-nums text-[#032A18] whitespace-nowrap">
+                        <td className="px-4 py-4 align-middle text-right font-serif text-xl font-semibold tabular-nums text-[#174D38] whitespace-nowrap">
                           {currency === 'INR' ? (
                             formatCurrency(item.priceINR, 'INR')
                           ) : (
-                            <span className="font-sans text-xs font-medium text-[#4A5B51]">
+                            <span className="font-sans text-xs font-medium text-[#4B5B53]">
                               INR base {formatCurrency(item.priceINR, 'INR')}
                             </span>
                           )}
@@ -576,10 +581,10 @@ export function ServicesCatalogue({
           {showSection('monthly') && (
             <div id="monthly" className="scroll-mt-24">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-                <h3 className="font-serif text-2xl font-semibold text-[#032A18] lg:text-3xl">
+                <h3 className="font-serif text-2xl font-semibold text-[#174D38] lg:text-3xl">
                   05. Monthly Support
                 </h3>
-                <p className="text-xs text-[#4A5B51]">
+                <p className="text-xs text-[#4B5B53]">
                   Ongoing care plans billed separately from one-time project work
                 </p>
               </div>
@@ -591,19 +596,19 @@ export function ServicesCatalogue({
                     key={item.id}
                     className={`flex h-full flex-col justify-between rounded-sm border p-7 ${
                       item.featured
-                        ? 'border-[#C89B2E] bg-[#F3EEE3]'
-                        : 'border-[#E2D9C8] bg-[#FFFFFF]'
+                        ? 'border-[#B9A477] bg-[#ECE8DA]'
+                        : 'border-[#DDD7C5] bg-[#FFFFFF]'
                     }`}
                   >
                     <div>
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                        <h4 className="font-serif text-2xl font-semibold text-[#032A18]">
+                        <h4 className="font-serif text-2xl font-semibold text-[#174D38]">
                           {item.name}
                         </h4>
                         <div className="sm:text-right">{renderPrice(item)}</div>
                       </div>
 
-                      <p className="mt-4 text-sm leading-relaxed text-[#38473F]">
+                      <p className="mt-4 text-sm leading-relaxed text-[#3B463F]">
                         {item.summary}
                       </p>
 
@@ -611,7 +616,7 @@ export function ServicesCatalogue({
                         {item.features.map((feat) => (
                           <li key={feat} className="flex items-start gap-2.5">
                             <Check
-                              className="mt-0.5 h-4 w-4 shrink-0 text-[#845A06]"
+                              className="mt-0.5 h-4 w-4 shrink-0 text-[#766238]"
                               aria-hidden="true"
                             />
                             <span>{feat}</span>
@@ -631,20 +636,20 @@ export function ServicesCatalogue({
           {showSection('international') && (
             <div id="international" className="scroll-mt-24">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-                <h3 className="font-serif text-2xl font-semibold text-[#032A18] lg:text-3xl">
+                <h3 className="font-serif text-2xl font-semibold text-[#174D38] lg:text-3xl">
                   07. International Clients (USD)
                 </h3>
-                <p className="text-xs text-[#4A5B51]">
+                <p className="text-xs text-[#4B5B53]">
                   Starting prices in United States Dollars
                 </p>
               </div>
               <div className="gold-divider-left mt-3 mb-8" aria-hidden="true" />
 
               <div className="grid gap-8 lg:grid-cols-12">
-                <div className="overflow-x-auto rounded-sm border border-[#E2D9C8] bg-[#FFFFFF] lg:col-span-8">
+                <div className="overflow-x-auto rounded-sm border border-[#DDD7C5] bg-[#FFFFFF] lg:col-span-8">
                   <table className="w-full min-w-[460px] border-collapse text-left">
                     <thead>
-                      <tr className="border-b border-[#E2D9C8] bg-[#F3EEE3] text-xs font-medium text-[#4A5B51]">
+                      <tr className="border-b border-[#DDD7C5] bg-[#ECE8DA] text-xs font-medium text-[#4B5B53]">
                         <th scope="col" className="py-3.5 pl-6 pr-4">
                           Service
                         </th>
@@ -656,7 +661,7 @@ export function ServicesCatalogue({
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#EFE8DA]">
+                    <tbody className="divide-y divide-[#E5DFCF]">
                       {INTERNATIONAL_RATES.map((row) => {
                         const selected = row.linkedItemId
                           ? Boolean(getSelection(row.linkedItemId))
@@ -664,12 +669,12 @@ export function ServicesCatalogue({
                         return (
                           <tr
                             key={row.service}
-                            className="transition-colors hover:bg-[#FAF7F0]/70"
+                            className="transition-colors hover:bg-[#F5F3EA]/70"
                           >
-                            <td className="py-3.5 pl-6 pr-4 font-serif text-lg font-semibold text-[#032A18]">
+                            <td className="py-3.5 pl-6 pr-4 font-serif text-lg font-semibold text-[#174D38]">
                               {row.service}
                             </td>
-                            <td className="px-4 py-3.5 text-right font-serif text-xl font-semibold tabular-nums text-[#032A18]">
+                            <td className="px-4 py-3.5 text-right font-serif text-xl font-semibold tabular-nums text-[#174D38]">
                               {formatCurrency(row.priceUSD, 'USD')}
                             </td>
                             <td className="py-3.5 pl-4 pr-6 text-right">
@@ -685,8 +690,8 @@ export function ServicesCatalogue({
                                   aria-pressed={selected}
                                   className={`inline-flex min-h-9 items-center gap-1.5 rounded-sm px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                                     selected
-                                      ? 'bg-[#032A18] text-[#F5E7C1]'
-                                      : 'border border-[#032A18] text-[#032A18] hover:bg-[#032A18] hover:text-[#FAF7F0]'
+                                      ? 'bg-[#174D38] text-[#EFE6D1]'
+                                      : 'border border-[#174D38] text-[#174D38] hover:bg-[#174D38] hover:text-[#F5F3EA]'
                                   }`}
                                 >
                                   {selected ? 'In Estimate' : 'Select in USD'}
@@ -700,12 +705,12 @@ export function ServicesCatalogue({
                   </table>
                 </div>
 
-                <div className="flex flex-col justify-between rounded-sm border border-[#E2D9C8] bg-[#F3EEE3] p-7 lg:col-span-4">
+                <div className="flex flex-col justify-between rounded-sm border border-[#DDD7C5] bg-[#ECE8DA] p-7 lg:col-span-4">
                   <div>
-                    <h4 className="font-serif text-2xl font-semibold text-[#032A18]">
+                    <h4 className="font-serif text-2xl font-semibold text-[#174D38]">
                       Written International Quotation
                     </h4>
-                    <p className="mt-3 text-sm leading-relaxed text-[#38473F]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#3B463F]">
                       International projects receive a written quotation covering scope,
                       currency, payment fees, applicable taxes, and delivery arrangements
                       before work begins.
@@ -717,7 +722,7 @@ export function ServicesCatalogue({
                       onCurrencyChange('USD');
                       onOpenEstimate();
                     }}
-                    className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-sm bg-[#032A18] px-5 py-2.5 text-sm font-medium text-[#FAF7F0] transition-colors hover:bg-[#084027]"
+                    className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-sm bg-[#174D38] px-5 py-2.5 text-sm font-medium text-[#F5F3EA] transition-colors hover:bg-[#103829]"
                   >
                     Open USD Estimate Builder
                   </button>
