@@ -3,10 +3,10 @@ import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { EstimateDrawer } from './components/EstimateDrawer';
 import { Footer } from './components/Footer';
+import { FounderSection } from './components/FounderSection';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { ServicesCatalogue } from './components/ServicesCatalogue';
-import { CapabilitiesShowcase } from './components/ServiceVisuals';
 import { TermsSection } from './components/TermsSection';
 import type { CurrencyCode, FilterTab } from './data/catalogue';
 import {
@@ -98,6 +98,7 @@ export default function App() {
       <main>
         <HeroSection onOpenEstimate={() => setEstimateOpen(true)} />
         <AboutSection />
+        <FounderSection />
         <ServicesCatalogue
           currency={currency}
           onCurrencyChange={setCurrency}
@@ -108,7 +109,6 @@ export default function App() {
           onUpdateQuantity={handleUpdateQuantity}
           onOpenEstimate={() => setEstimateOpen(true)}
         />
-        <CapabilitiesShowcase />
         <TermsSection />
         <ContactSection />
       </main>

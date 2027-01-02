@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
 import { ArrowRight } from 'lucide-react';
 import { STUDIO_INFO } from '../data/catalogue';
 import { HeroShowcase } from './HeroShowcase';
@@ -7,51 +9,103 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ onOpenEstimate }: HeroSectionProps) {
+  const heroRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          '[data-hero-stagger]',
+          { opacity: 0, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            stagger: 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform',
+          }
+        );
+        gsap.fromTo(
+          '[data-hero-stage]',
+          { opacity: 0, y: 24, scale: 0.98 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.85,
+            delay: 0.14,
+            ease: 'power3.out',
+            clearProps: 'transform',
+          }
+        );
+      }, heroRef);
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
     <section
       id="top"
+      ref={heroRef}
       className="relative overflow-x-clip border-b border-[#DDD7C5] bg-[#F5F3EA] pt-10 pb-14 lg:pt-14 lg:pb-20"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Editorial Column */}
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
-              <p className="dgs-hero-copy text-xs font-medium tracking-[0.14em] text-[#766238]">
+              <p
+                data-hero-stagger
+                className="text-xs font-medium tracking-[0.14em] text-[#766238]"
+              >
                 Digital Growth Studio · Web, Brand &amp; Marketing
               </p>
 
               <h1
-                className="dgs-hero-copy-delay-1 mt-4 font-serif font-semibold leading-[1.09] tracking-[-0.015em] text-[#191C19]"
-                style={{ fontSize: 'clamp(2.25rem, 3.85vw, 3.35rem)' }}
+                data-hero-stagger
+                className="mt-4 font-serif font-semibold leading-[1.09] tracking-[-0.015em] text-[#191C19]"
+                style={{ fontSize: 'clamp(2.25rem, 3.8vw, 3.3rem)' }}
               >
                 Turning Business Visions Into{' '}
                 <span className="italic text-[#174D38]">Digital Experiences.</span>
               </h1>
 
-              <p className="dgs-hero-copy-delay-2 mt-5 max-w-lg text-[15px] leading-relaxed text-[#3B463F] sm:text-base">
+              <p
+                data-hero-stagger
+                className="mt-5 max-w-lg text-[15px] leading-relaxed text-[#3B463F] sm:text-base"
+              >
                 We help businesses build a stronger digital presence through thoughtful
                 website design, branding and digital marketing solutions.
               </p>
 
-              <div className="dgs-hero-copy-delay-3 mt-8 flex flex-wrap items-center gap-4">
+              <div
+                data-hero-stagger
+                className="mt-8 flex flex-wrap items-center gap-3"
+              >
                 <a
-                  href="#projects"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-[#174D38] px-6 py-3 text-sm font-medium text-[#FFFFFF] whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#103829] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#174D38]"
+                  href="#services"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-[#174D38] px-5 py-3 text-sm font-medium text-[#FFFFFF] whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#103829] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#174D38]"
                 >
-                  Explore Our Work
+                  Explore Our Services
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
 
                 <a
                   href="#contact"
-                  className="inline-flex min-h-11 items-center justify-center rounded-sm border border-[#174D38] bg-transparent px-6 py-3 text-sm font-medium text-[#174D38] whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#ECE8DA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#174D38]"
+                  className="inline-flex min-h-11 items-center justify-center rounded-sm border border-[#174D38] bg-transparent px-5 py-3 text-sm font-medium text-[#174D38] whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#ECE8DA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#174D38]"
                 >
                   Let&apos;s Work Together
                 </a>
               </div>
 
-              <div className="dgs-hero-copy-delay-3 mt-5">
+              <div data-hero-stagger className="mt-5">
                 <button
                   type="button"
                   onClick={onOpenEstimate}
@@ -63,15 +117,18 @@ export function HeroSection({ onOpenEstimate }: HeroSectionProps) {
             </div>
 
             {/* Quiet Regional & Founder Metadata Line */}
-            <div className="mt-9 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-[#DDD7C5] pt-5 text-xs text-[#4B5B53]">
+            <div
+              data-hero-stagger
+              className="mt-9 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-[#DDD7C5] pt-5 text-xs text-[#4B5B53]"
+            >
               <span>Founded by {STUDIO_INFO.founder.name}</span>
               <span aria-hidden="true">·</span>
               <span>{STUDIO_INFO.location}</span>
             </div>
           </div>
 
-          {/* Right Coded 3D Animated Website Showcase */}
-          <div className="lg:col-span-7">
+          {/* Right Animated Service Showcase Stage */}
+          <div data-hero-stage className="lg:col-span-7">
             <HeroShowcase />
           </div>
         </div>

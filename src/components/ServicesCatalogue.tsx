@@ -13,7 +13,13 @@ import {
   type SelectedEstimateItem,
 } from '../utils/pricing';
 import { PortfolioSection } from './PortfolioSection';
-import { BrandingVisual, WebDesignVisual } from './ServiceVisuals';
+import {
+  BrandingVisual,
+  DigitalMarketingVisual,
+  SeoVisibilityVisual,
+  SocialMediaVisual,
+  WebDesignVisual,
+} from './ServiceVisuals';
 
 interface ServicesCatalogueProps {
   currency: CurrencyCode;
@@ -29,7 +35,10 @@ interface ServicesCatalogueProps {
 const FILTER_TABS: { id: FilterTab; label: string }[] = [
   { id: 'all', label: 'All Services' },
   { id: 'websites', label: 'Websites' },
+  { id: 'marketing', label: 'Digital Marketing' },
+  { id: 'social', label: 'Social Media' },
   { id: 'branding', label: 'Branding' },
+  { id: 'seo', label: 'SEO & Visibility' },
   { id: 'portfolio', label: 'Selected Projects' },
   { id: 'packages', label: 'Packages' },
   { id: 'addons', label: 'Add-Ons' },
@@ -305,12 +314,44 @@ export function ServicesCatalogue({
             </div>
           )}
 
-          {/* 02. Branding & Identity Design */}
+          {/* 02. Digital Marketing & Growth */}
+          {showSection('marketing') && (
+            <div id="digital-marketing" className="scroll-mt-24">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+                <h3 className="font-serif text-2xl font-semibold text-[#174D38] lg:text-3xl">
+                  02. Digital Marketing &amp; Growth
+                </h3>
+                <p className="text-xs text-[#4B5B53]">
+                  Campaign planning · Analytics clarity · Lead generation flows
+                </p>
+              </div>
+              <div className="gold-divider-left mt-3 mb-7" aria-hidden="true" />
+              <DigitalMarketingVisual />
+            </div>
+          )}
+
+          {/* 03. Social Media Management */}
+          {showSection('social') && (
+            <div id="social-media" className="scroll-mt-24">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+                <h3 className="font-serif text-2xl font-semibold text-[#174D38] lg:text-3xl">
+                  03. Social Media Management
+                </h3>
+                <p className="text-xs text-[#4B5B53]">
+                  Cohesive visual feeds · Content calendars · Consistent voice
+                </p>
+              </div>
+              <div className="gold-divider-left mt-3 mb-7" aria-hidden="true" />
+              <SocialMediaVisual />
+            </div>
+          )}
+
+          {/* 04. Branding & Creative Design */}
           {showSection('branding') && (
             <div id="branding" className="scroll-mt-24">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
                 <h3 className="font-serif text-2xl font-semibold text-[#174D38] lg:text-3xl">
-                  02. Branding &amp; Identity Design
+                  04. Branding &amp; Creative Design
                 </h3>
                 <p className="text-xs text-[#4B5B53]">
                   Standalone identity services · Clear rate table
@@ -372,15 +413,31 @@ export function ServicesCatalogue({
             </div>
           )}
 
-          {/* Selected Projects / Our Portfolio (immediately after Services, before Pricing Packages) */}
+          {/* 05. SEO & Business Visibility */}
+          {showSection('seo') && (
+            <div id="seo-visibility" className="scroll-mt-24">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+                <h3 className="font-serif text-2xl font-semibold text-[#174D38] lg:text-3xl">
+                  05. SEO &amp; Business Visibility
+                </h3>
+                <p className="text-xs text-[#4B5B53]">
+                  On-page metadata · Semantic headings · Local listing readiness
+                </p>
+              </div>
+              <div className="gold-divider-left mt-3 mb-7" aria-hidden="true" />
+              <SeoVisibilityVisual />
+            </div>
+          )}
+
+          {/* Selected Projects / Our Portfolio (dedicated section after the 5 services) */}
           {showSection('portfolio') && <PortfolioSection />}
 
-          {/* 03. Website + Branding Packages */}
+          {/* 06. Website + Branding Packages */}
           {showSection('packages') && (
             <div id="packages" className="scroll-mt-24">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
                 <h3 className="font-serif text-2xl font-semibold text-[#174D38] lg:text-3xl">
-                  03. Website + Branding Packages
+                  06. Website + Branding Packages
                 </h3>
                 <p className="text-xs text-[#4B5B53]">
                   Bundled brand and website delivery for cohesive launches
@@ -510,12 +567,12 @@ export function ServicesCatalogue({
             </div>
           )}
 
-          {/* 04. Additional Services */}
+          {/* 07. Additional Services */}
           {showSection('addons') && (
             <div id="addons" className="scroll-mt-24">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
                 <h3 className="font-serif text-2xl font-semibold text-[#174D38] lg:text-3xl">
-                  04. Additional Services
+                  07. Additional Services
                 </h3>
                 <p className="text-xs text-[#4B5B53]">
                   Starting prices · Custom requirements receive individual quotations
@@ -577,12 +634,12 @@ export function ServicesCatalogue({
             </div>
           )}
 
-          {/* 05. Monthly Support */}
+          {/* 08. Monthly Support */}
           {showSection('monthly') && (
             <div id="monthly" className="scroll-mt-24">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
                 <h3 className="font-serif text-2xl font-semibold text-[#174D38] lg:text-3xl">
-                  05. Monthly Support
+                  08. Monthly Support
                 </h3>
                 <p className="text-xs text-[#4B5B53]">
                   Ongoing care plans billed separately from one-time project work
@@ -632,12 +689,12 @@ export function ServicesCatalogue({
             </div>
           )}
 
-          {/* 07. International Clients */}
+          {/* 09. International Clients */}
           {showSection('international') && (
             <div id="international" className="scroll-mt-24">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
                 <h3 className="font-serif text-2xl font-semibold text-[#174D38] lg:text-3xl">
-                  07. International Clients (USD)
+                  09. International Clients (USD)
                 </h3>
                 <p className="text-xs text-[#4B5B53]">
                   Starting prices in United States Dollars

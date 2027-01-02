@@ -10,7 +10,10 @@ export type CatalogueCategory =
 export type FilterTab =
   | 'all'
   | 'websites'
+  | 'marketing'
+  | 'social'
   | 'branding'
+  | 'seo'
   | 'portfolio'
   | 'packages'
   | 'addons'
@@ -70,6 +73,18 @@ export const BRAND_ASSETS = {
     '/assets/aistudio/file_000000000c6482128f9e6c634364ef64_651ea8ff.png',
   fullEmblem:
     '/assets/aistudio/file_000000002d98820bae43c8f6a8075ee4_e4f03d63.png',
+} as const;
+
+export const STUDIO_MEDIA = {
+  founderPortrait:
+    '/assets/aistudio/file_00000000986481fa8ed9b736b4ae51c0_b8fd72a5.png',
+  monogramGif: '/assets/aistudio/1798887262095_d0692c39.gif',
+  webShowcaseVideo:
+    '/assets/aistudio/gemini_generated_video_fae12835_9cdd996e.mp4',
+  webShowcasePoster: '/assets/posters/web-showcase-poster.jpg',
+  marketingDashboardVideo:
+    '/assets/aistudio/gemini_generated_video_390eb1c5_62910a54.mp4',
+  marketingDashboardPoster: '/assets/posters/marketing-dashboard-poster.jpg',
 } as const;
 
 export const STUDIO_INFO = {

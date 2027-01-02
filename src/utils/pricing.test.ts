@@ -17,6 +17,7 @@ import {
   CATALOGUE_ITEMS,
   SELECTED_PROJECTS,
   STUDIO_INFO,
+  STUDIO_MEDIA,
 } from '../data/catalogue';
 
 test('formatCurrency formats INR and USD cleanly', () => {
@@ -190,5 +191,26 @@ test('STUDIO_INFO keeps verified separate Phone and WhatsApp contact details', (
   assert.equal(
     STUDIO_INFO.linkedinUrl,
     'https://www.linkedin.com/in/nisha-kahar-3910a12b0/'
+  );
+});
+
+test('STUDIO_MEDIA points to verified uploaded video, GIF, portrait, and poster assets', () => {
+  assert.equal(
+    STUDIO_MEDIA.founderPortrait,
+    '/assets/aistudio/file_00000000986481fa8ed9b736b4ae51c0_b8fd72a5.png'
+  );
+  assert.equal(STUDIO_MEDIA.monogramGif, '/assets/aistudio/1798887262095_d0692c39.gif');
+  assert.equal(
+    STUDIO_MEDIA.webShowcaseVideo,
+    '/assets/aistudio/gemini_generated_video_fae12835_9cdd996e.mp4'
+  );
+  assert.equal(
+    STUDIO_MEDIA.marketingDashboardVideo,
+    '/assets/aistudio/gemini_generated_video_390eb1c5_62910a54.mp4'
+  );
+  assert.equal(STUDIO_MEDIA.webShowcasePoster, '/assets/posters/web-showcase-poster.jpg');
+  assert.equal(
+    STUDIO_MEDIA.marketingDashboardPoster,
+    '/assets/posters/marketing-dashboard-poster.jpg'
   );
 });

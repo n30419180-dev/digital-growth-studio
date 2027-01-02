@@ -38,6 +38,9 @@ export function Footer() {
               <a href="#about" className="w-fit hover:text-[#D6C39A]">
                 About
               </a>
+              <a href="#founder" className="w-fit hover:text-[#D6C39A]">
+                Meet the Founder
+              </a>
               <a href="#services" className="w-fit hover:text-[#D6C39A]">
                 Services
               </a>

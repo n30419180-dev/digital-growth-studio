@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { SELECTED_PROJECTS, type ProjectItem } from '../data/catalogue';
+import { useGsapReveal } from '../hooks/useGsapReveal';
 
 function ProjectVisual({ project }: { project: ProjectItem }) {
   const [imageFailed, setImageFailed] = useState(false);
@@ -118,6 +119,14 @@ function ProjectVisual({ project }: { project: ProjectItem }) {
 }
 
 export function PortfolioSection() {
+  const gridRef = useGsapReveal<HTMLDivElement>({
+    y: 22,
+    duration: 0.68,
+    stagger: 0.08,
+    selector: '[data-project-card]',
+    start: 'top 86%',
+  });
+
   return (
     <section
       id="projects"
@@ -150,10 +159,11 @@ export function PortfolioSection() {
 
       <div className="gold-divider-left mt-6 mb-9 max-w-md" aria-hidden="true" />
 
-      <div className="grid gap-7 md:grid-cols-2">
+      <div ref={gridRef} className="grid gap-7 md:grid-cols-2">
         {SELECTED_PROJECTS.map((project) => (
           <article
             key={project.id}
+            data-project-card
             className="group flex h-full flex-col overflow-hidden rounded-sm border border-[#D4CEBC] bg-[#FFFFFF] shadow-[0_1px_2px_rgba(3,42,24,0.03)] transition-all duration-300 hover:border-[#B9A477] hover:shadow-[0_12px_28px_-16px_rgba(3,42,24,0.18)]"
           >
             <ProjectVisual project={project} />

@@ -243,6 +243,20 @@
   animation: dgs-draw-line 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
 }
 
+@keyframes dgs-tab-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.dgs-tab-progress {
+  transform-origin: left center;
+  animation: dgs-tab-progress 7.5s linear both;
+}
+
 /* Dial back floating amplitude and disable 3D tilt on smaller devices for smoothness */
 @media (max-width: 767px) {
   .dgs-stage-tilt {

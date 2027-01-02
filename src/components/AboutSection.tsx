@@ -4,7 +4,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="border-b border-[#DDD7C5] bg-[#ECE8DA] py-16 lg:py-24"
+      className="scroll-mt-16 border-b border-[#DDD7C5] bg-[#ECE8DA] py-16 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">

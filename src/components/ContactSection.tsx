@@ -77,7 +77,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="border-b border-[#DDD7C5] bg-[#F5F3EA] py-16 lg:py-24"
+      className="scroll-mt-16 border-b border-[#DDD7C5] bg-[#F5F3EA] py-16 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
