@@ -156,23 +156,39 @@ test('formatEstimateBrief and link builders encode studio contact details', () =
   assert.ok(mailUrl.startsWith(`mailto:${STUDIO_INFO.email}?subject=`));
 });
 
-test('SELECTED_PROJECTS includes all four verified links and accurate concept labels', () => {
+test('SELECTED_PROJECTS includes all four verified workers.dev links, previews, and labels', () => {
   assert.equal(SELECTED_PROJECTS.length, 4);
   assert.deepEqual(
     SELECTED_PROJECTS.map((p) => p.url),
     [
-      'https://ai.studio/apps/921a26db-f404-42f9-b02e-3c33202a1da1',
-      'https://ai.studio/apps/12494a43-72f2-4b32-a2f3-d85d97e75fd5',
-      'https://glow-grace-beauty-studio-tgew.netlify.app',
-      'https://6b22600491e0ad5d6e88b5e4--nisha-personal-portfolio-shw8.netlify.app',
+      'https://aara-atelier.n30419180.workers.dev/',
+      'https://courtyard-kitchen.n30419180.workers.dev/',
+      'https://glow-grace-beauty-studio.n30419180.workers.dev/',
+      'https://nisha-personal-portfolio.n30419180.workers.dev/',
     ]
   );
   assert.deepEqual(
     SELECTED_PROJECTS.map((p) => p.isConcept),
     [true, true, true, false]
   );
+  assert.deepEqual(
+    SELECTED_PROJECTS.map((p) => p.screenshotUrl),
+    [
+      '/assets/projects/aara-atelier.png',
+      '/assets/projects/courtyard-kitchen.png',
+      '/assets/projects/glow-grace.png',
+      '/assets/projects/nisha-portfolio.png',
+    ]
+  );
+});
+
+test('STUDIO_INFO keeps verified separate Phone and WhatsApp contact details', () => {
+  assert.equal(STUDIO_INFO.phoneHref, 'tel:+918435227285');
+  assert.equal(STUDIO_INFO.whatsappDigits, '918109432207');
+  assert.equal(STUDIO_INFO.whatsappUrl, 'https://wa.me/918109432207');
+  assert.equal(STUDIO_INFO.email, 'nishakahar490@gmail.com');
   assert.equal(
-    SELECTED_PROJECTS.find((p) => p.id === 'glow-and-grace')?.screenshotUrl,
-    '/assets/projects/glow-grace.png'
+    STUDIO_INFO.linkedinUrl,
+    'https://www.linkedin.com/in/nisha-kahar-3910a12b0/'
   );
 });

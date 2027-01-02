@@ -32,7 +32,7 @@ export function Header({ estimateCount, onOpenEstimate }: HeaderProps) {
         {/* Zone 2: 5 concise single-line navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#3C4B42]"
+          className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#3C4B42]"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -61,7 +61,7 @@ export function Header({ estimateCount, onOpenEstimate }: HeaderProps) {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-[#032A18] transition-colors hover:bg-[#F3EEE3] md:hidden focus-visible:outline-2 focus-visible:outline-[#032A18]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-[#032A18] transition-colors hover:bg-[#F3EEE3] lg:hidden focus-visible:outline-2 focus-visible:outline-[#032A18]"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -73,7 +73,7 @@ export function Header({ estimateCount, onOpenEstimate }: HeaderProps) {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="border-t border-[#E2D9C8] bg-[#FAF7F0] px-6 py-4 md:hidden"
+          className="border-t border-[#E2D9C8] bg-[#FAF7F0] px-6 py-4 lg:hidden"
         >
           <div className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (

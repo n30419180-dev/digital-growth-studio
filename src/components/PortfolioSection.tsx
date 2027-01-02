@@ -7,15 +7,23 @@ function ProjectVisual({ project }: { project: ProjectItem }) {
 
   if (project.screenshotUrl && !imageFailed) {
     return (
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#E2D9C8] bg-[#FBF6F0]">
+      <a
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={-1}
+        aria-hidden="true"
+        className="relative block aspect-[16/9] w-full overflow-hidden border-b border-[#E2D9C8] bg-[#FAF7F0]"
+      >
         <img
           src={project.screenshotUrl}
-          alt={`Live screenshot of ${project.name}`}
+          alt={`Live preview of ${project.name}`}
+          loading="lazy"
           referrerPolicy="no-referrer"
           onError={() => setImageFailed(true)}
-          className="h-full w-full object-contain object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
-      </div>
+      </a>
     );
   }
 
@@ -134,8 +142,9 @@ export function PortfolioSection() {
         </div>
 
         <p className="max-w-xs text-xs leading-relaxed text-[#4A5B51] md:text-right">
-          The first three entries are original concept projects created to demonstrate
-          design and layout capability—not paid client commissions.
+          The first three projects are concept projects showcasing design and layout
+          direction—not paid client work. The fourth is founder Nisha Kahar&apos;s
+          personal portfolio.
         </p>
       </div>
 
@@ -145,25 +154,26 @@ export function PortfolioSection() {
         {SELECTED_PROJECTS.map((project) => (
           <article
             key={project.id}
-            className="group flex h-full flex-col overflow-hidden rounded-sm border border-[#D8CEBB] bg-[#FFFFFF] transition-colors duration-200 hover:border-[#C89B2E]"
+            className="group flex h-full flex-col overflow-hidden rounded-sm border border-[#D8CEBB] bg-[#FFFFFF] shadow-[0_1px_2px_rgba(3,42,24,0.03)] transition-all duration-300 hover:border-[#C89B2E] hover:shadow-[0_12px_28px_-16px_rgba(3,42,24,0.18)]"
           >
             <ProjectVisual project={project} />
 
             <div className="flex flex-1 flex-col justify-between p-6 lg:p-7">
               <div>
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#4A5B51]">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-xs">
                   <span className="font-medium text-[#845A06]">
                     {project.category}
                   </span>
-                  {project.isConcept && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span>Concept Project</span>
-                    </>
-                  )}
+                  <span
+                    className={`whitespace-nowrap text-[11px] font-medium tracking-[0.06em] ${
+                      project.isConcept ? 'text-[#4A5B51]' : 'text-[#032A18]'
+                    }`}
+                  >
+                    {project.isConcept ? 'Concept Project' : "Founder's Portfolio"}
+                  </span>
                 </div>
 
-                <h4 className="mt-2 font-serif text-2xl font-semibold leading-snug text-[#032A18]">
+                <h4 className="mt-2.5 font-serif text-2xl font-semibold leading-snug text-[#032A18]">
                   {project.name}
                 </h4>
 
@@ -172,7 +182,7 @@ export function PortfolioSection() {
                 </p>
               </div>
 
-              <div className="mt-6 border-t border-[#EFE8DA] pt-4">
+              <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#EFE8DA] pt-4">
                 <a
                   href={project.url}
                   target="_blank"
@@ -183,6 +193,9 @@ export function PortfolioSection() {
                   View Project
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
+                <span className="text-[11px] font-medium tabular-nums tracking-[0.1em] text-[#845A06]/80">
+                  {project.index}
+                </span>
               </div>
             </div>
           </article>

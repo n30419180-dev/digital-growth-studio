@@ -6,6 +6,7 @@ import {
   Mail,
   MapPin,
   MessageCircle,
+  Phone,
 } from 'lucide-react';
 import {
   BRAND_ASSETS,
@@ -127,6 +128,40 @@ export function ContactSection() {
               </div>
 
               <div className="flex items-start gap-3">
+                <Phone
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#845A06]"
+                  aria-hidden="true"
+                />
+                <div>
+                  <span className="block text-xs text-[#4A5B51]">Phone</span>
+                  <a
+                    href={STUDIO_INFO.phoneHref}
+                    className="font-medium tabular-nums text-[#032A18] underline decoration-[#C89B2E]/60 underline-offset-4 hover:decoration-[#032A18]"
+                  >
+                    {STUDIO_INFO.phoneDisplay}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <MessageCircle
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#845A06]"
+                  aria-hidden="true"
+                />
+                <div>
+                  <span className="block text-xs text-[#4A5B51]">WhatsApp</span>
+                  <a
+                    href={STUDIO_INFO.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium tabular-nums text-[#032A18] underline decoration-[#C89B2E]/60 underline-offset-4 hover:decoration-[#032A18]"
+                  >
+                    {STUDIO_INFO.whatsappDisplay}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
                 <Mail
                   className="mt-0.5 h-4 w-4 shrink-0 text-[#845A06]"
                   aria-hidden="true"
@@ -143,24 +178,6 @@ export function ContactSection() {
               </div>
 
               <div className="flex items-start gap-3">
-                <MessageCircle
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#845A06]"
-                  aria-hidden="true"
-                />
-                <div>
-                  <span className="block text-xs text-[#4A5B51]">WhatsApp</span>
-                  <a
-                    href={`https://wa.me/${STUDIO_INFO.whatsappDigits}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-medium tabular-nums text-[#032A18] underline decoration-[#C89B2E]/60 underline-offset-4 hover:decoration-[#032A18]"
-                  >
-                    {STUDIO_INFO.whatsappDisplay}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
                 <ExternalLink
                   className="mt-0.5 h-4 w-4 shrink-0 text-[#845A06]"
                   aria-hidden="true"
@@ -170,13 +187,49 @@ export function ContactSection() {
                   <a
                     href={STUDIO_INFO.linkedinUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="font-medium text-[#032A18] underline decoration-[#C89B2E]/60 underline-offset-4 hover:decoration-[#032A18]"
                   >
                     linkedin.com/in/nisha-kahar-3910a12b0
                   </a>
                 </div>
               </div>
+            </div>
+
+            {/* Direct Contact Action Buttons */}
+            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+              <a
+                href={STUDIO_INFO.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-[#032A18] px-4 py-2.5 text-sm font-medium text-[#FAF7F0] whitespace-nowrap transition-colors duration-200 hover:bg-[#084027] sm:col-span-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#032A18]"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                Message Nisha on WhatsApp
+              </a>
+              <a
+                href={STUDIO_INFO.phoneHref}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-[#032A18] bg-[#FFFFFF] px-4 py-2.5 text-sm font-medium text-[#032A18] whitespace-nowrap transition-colors duration-200 hover:bg-[#F3EEE3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#032A18]"
+              >
+                <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                Call Now
+              </a>
+              <a
+                href={`mailto:${STUDIO_INFO.email}`}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-[#D8CEBB] bg-[#FFFFFF] px-4 py-2.5 text-sm font-medium text-[#032A18] whitespace-nowrap transition-colors duration-200 hover:border-[#032A18] hover:bg-[#F3EEE3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#032A18]"
+              >
+                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                Send Email
+              </a>
+              <a
+                href={STUDIO_INFO.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-[#D8CEBB] bg-[#FFFFFF] px-4 py-2.5 text-sm font-medium text-[#032A18] whitespace-nowrap transition-colors duration-200 hover:border-[#C89B2E] hover:bg-[#F3EEE3] sm:col-span-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#032A18]"
+              >
+                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                View LinkedIn Profile
+              </a>
             </div>
           </div>
 
